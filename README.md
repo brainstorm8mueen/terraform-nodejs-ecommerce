@@ -12,6 +12,41 @@ Five independently Dockerized e-commerce components, deployed to one Ubuntu EC2 
 
 ![Publicly accessible e-commerce homepage](screenshots/10-public-frontend.png)
 
+---
+
+> ### 🔐 Featured Project: HeroX v1.1 Security Hardening & AWS Validation
+>
+> **Beyond the original DevOps assignment**, I completed an independent
+> security-improvement exercise focused on container hardening,
+> application security and reproducible AWS infrastructure.
+>
+> **Security improvements**
+> - Reduced reported severity-rated Docker Scout findings from **220 to 0**
+>   across selected local image comparisons at scan time.
+> - Introduced JWT authentication, ownership checks and service-token protection.
+> - Hardened container images using non-root runtime configurations.
+> - Isolated MongoDB Atlas test databases and AWS SSM credentials.
+> - Validated deployment through Terraform and a clean Ubuntu EC2 replacement.
+>
+> **Verified evidence:** Five running containers, four MongoDB connections,
+> API authentication checks and restricted-operation tests.
+>
+> ⚠️ **Release limitation:** v1.1 Option A intentionally disables checkout,
+> payments, refunds and administrative mutations. It is not a
+> production-ready replacement for v1.0.
+>
+> 📘 [[**Read the full Security Review**](security-improvements/v1.1/SECURITY_REVIEW.md)](security-improvements/v1.1/SECURITY_REVIEW.md)
+>
+> 🏗️ [[**Explore the isolated Terraform deployment**](security-improvements/v1.1/terraform/README.md)](security-improvements/v1.1/terraform/README.md)
+>
+> 📸 [[**View security testing screenshots**](screenshots/security-review/)](screenshots/security-review/)
+>
+> 🔀 [**View Pull Request #1**](https://github.com/brainstorm8mueen/terraform-nodejs-ecommerce/pull/1)
+>
+> **Original v1.0 assignment:** Preserved separately below.
+
+---
+
 ## Contents
 
 - [Results at a glance](#results-at-a-glance)
