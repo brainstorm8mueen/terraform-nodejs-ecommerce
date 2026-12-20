@@ -1,0 +1,117 @@
+#!/bin/bash
+set -Eeuo pipefail
+
+exec > >(tee -a /var/log/herox-deployment.log) 2>&1
+
+echo "HeroX deployment started: $(date -u)"
+
+export DEBIAN_FRONTEND=noninteractive
+export AWS_DEFAULT_REGION="us-east-1"
+
+# Install Docker and AWS CLI
+apt-get update -y
+apt-get install -y docker.io awscli curl
+
+systemctl enable --now docker
+
+# Create private Docker network
+docker network inspect herox-network >/dev/null 2>&1 || \
+docker network create herox-network
+
+# Prepare protected runtime environment
+install -d -m 700 /etc/herox
+
+# Retry Parameter Store access while IAM permissions propagate
+get_parameter() {
+  local parameter_name="$1"
+  local output_file="$2"
+
+  for attempt in 1 2 3 4 5 6; do
+    if aws ssm get-parameter \
+      --name "$parameter_name" \
+      --with-decryption \
+      --query "Parameter.Value" \
+      --output text > "$output_file"; then
+      return 0
+    fi
+
+    echo "Parameter retrieval attempt $attempt failed; retrying..."
+    sleep 10
+  done
+
+  echo "Failed to retrieve required parameter"
+  return 1
+}
+
+# Retrieve MongoDB credentials from Parameter Store
+get_parameter "/herox/ecommerce/user" "/etc/herox/user.uri"
+get_parameter "/herox/ecommerce/products" "/etc/herox/products.uri"
+get_parameter "/herox/ecommerce/cart" "/etc/herox/cart.uri"
+get_parameter "/herox/ecommerce/orders" "/etc/herox/orders.uri"
+
+chmod 600 /etc/herox/*.uri
+
+# Convert retrieved values into Docker environment files
+for service in user products cart orders; do
+  printf 'MONGODB_URI=%s\n' "$(cat /etc/herox/$service.uri)" \
+    > "/etc/herox/$service.env"
+  chmod 600 "/etc/herox/$service.env"
+  rm -f "/etc/herox/$service.uri"
+done
+
+# Pull all five application images
+docker pull brainstorm8mueen/herox-user:1.0
+docker pull brainstorm8mueen/herox-products:1.0
+docker pull brainstorm8mueen/herox-cart:1.0
+docker pull brainstorm8mueen/herox-orders:1.0
+docker pull brainstorm8mueen/herox-frontend:1.0
+
+# Remove previous containers if redeploying
+docker rm -f \
+  user-service \
+  product-service \
+  cart-service \
+  order-service \
+  herox-frontend 2>/dev/null || true
+
+# Start backend services
+docker run -d \
+  --name user-service \
+  --network herox-network \
+  --env-file /etc/herox/user.env \
+  --restart unless-stopped \
+  brainstorm8mueen/herox-user:1.0
+
+docker run -d \
+  --name product-service \
+  --network herox-network \
+  --env-file /etc/herox/products.env \
+  --restart unless-stopped \
+  brainstorm8mueen/herox-products:1.0
+
+docker run -d \
+  --name cart-service \
+  --network herox-network \
+  --env-file /etc/herox/cart.env \
+  --restart unless-stopped \
+  brainstorm8mueen/herox-cart:1.0
+
+docker run -d \
+  --name order-service \
+  --network herox-network \
+  --env-file /etc/herox/orders.env \
+  --restart unless-stopped \
+  brainstorm8mueen/herox-orders:1.0
+
+# Start frontend after backend containers
+docker run -d \
+  --name herox-frontend \
+  --network herox-network \
+  -p 80:3000 \
+  --restart unless-stopped \
+  brainstorm8mueen/herox-frontend:1.0
+
+echo "HeroX containers:"
+docker ps --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'
+
+echo "HeroX deployment script completed: $(date -u)"

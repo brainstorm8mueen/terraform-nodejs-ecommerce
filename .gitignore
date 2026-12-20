@@ -34,3 +34,30 @@ Thumbs.db
 # Logs and temporary files
 *.log
 *.tmp
+
+# Terraform saved plans
+**/tfplan
+**/*.tfplan
+**/*.tfstate
+**/*.tfstate.*
+**/.terraform/
+
+# React generated output
+frontend/build/
+
+# Sensitive configuration
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local credentials and keys
+**/*.pem
+**/*.key
+**/credentials
+
+# Dependency directories
+**/node_modules/
+
+# Temporary files
+*.tmp
+*.log
