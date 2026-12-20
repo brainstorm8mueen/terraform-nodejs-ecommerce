@@ -61,3 +61,25 @@ frontend/build/
 # Temporary files
 *.tmp
 *.log
+
+# HeroX v1.1 temporary patch backups
+security-improvements/v1.1/patch-backups/
+
+# Private deployment preparation
+security-improvements/v1.1/terraform/*.tfplan
+security-improvements/v1.1/terraform/*.tfstate*
+
+# Terraform bootstrap backups
+security-improvements/v1.1/terraform/*.backup
+
+# Terraform bootstrap backups
+security-improvements/v1.1/terraform/*.backup
+
+# Terraform saved plans with custom filenames
+security-improvements/v1.1/terraform/tfplan*
+
+# Terraform saved plans with custom filenames
+security-improvements/v1.1/terraform/tfplan*
+
+# Intermediate security review screenshots
+screenshots/security-review/Archive/

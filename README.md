@@ -328,6 +328,29 @@ All evidence is stored in [`screenshots/`](screenshots/). Filenames match the ac
 
 ![Public backend API validation](screenshots/09-aws-backend-api-validation.png)
 
+## HeroX v1.1: Security Hardening and Independent AWS Validation
+
+**Separate optional security demonstration.** The original v1.0 assignment and its Terraform state are preserved. v1.1 Option A is **not** a functional replacement: checkout, cancellation, payment/refund and administrative mutations are intentionally restricted.
+
+- **Motivation:** Docker Scout reported 220 severity-rated findings across the five original local v1.0 images (9 critical, 140 high, 66 medium, 5 low), plus 15 unknown-severity frontend findings. Selected local hardened candidates reported 0 known CVEs at scan time. These are per-image findings, not deduplicated unique CVEs; published registry builds must be assessed separately.
+- **Controls:** non-root runtime images, updated dependencies, JWT checks for Cart/Orders, ownership boundaries, service-token protection for inventory and conditional stock updates. The restricted Option A paths returned the expected 401/403 responses in tests.
+- **Supply chain:** five `brainstorm8mueen/herox-*:1.1` tags were published with Buildx SBOM/provenance attestations. The published User image passed the Scout attestation policy but remained **5/7 policies, B (78%)** due to copyleft licences and an unapproved Alpine 3.25 base-image policy. Do not interpret 0 reported CVEs as complete compliance.
+- **Independent deployment:** a separate Terraform root created 13 AWS resources (0 changed, 0 destroyed). After an Nginx upstream DNS failure caused by `products-service`/`orders-service` naming, the bootstrap was corrected to `product-service`/`order-service`. Terraform then replaced **one v1.1 EC2 instance** (1 added, 1 destroyed), leaving the other resources unchanged. The replacement started all five containers without manual alias repairs.
+- **Database isolation:** separate MongoDB Atlas `_vfix` databases and the dedicated `herox_app_vfix` user, with six v1.1 AWS SSM SecureString parameters. Four database pings and expected database-name checks passed on the replacement EC2.
+- **Observed HTTP tests:** public `/`, `/api/products`, `/api/categories` returned 200; unauthenticated `/api/auth/me` returned 401. Five Orders restricted operations returned 403, and Products create/update/delete returned 403 while stock without token returned 401. These are selected tests, not a full penetration test or end-to-end commerce validation.
+
+### Security evidence
+
+![Local Docker Scout comparison](screenshots/security-review/docker-scout-before-after.png)
+
+![Terraform v1.1 EC2 replacement](screenshots/security-review/04-terraform-v11-replacement.png)
+
+![Clean Ubuntu container startup](screenshots/security-review/05-ubuntu-v11-clean-start.png)
+
+![Public API verification](screenshots/security-review/08-v11-public-api-validation.png)
+
+See [the detailed v1.1 security review](security-improvements/v1.1/SECURITY_REVIEW.md) and [isolated Terraform instructions](security-improvements/v1.1/terraform/README.md). Evidence reflects the short-lived test deployment; public IPs may change or stop responding after cleanup.
+
 ## Security, limitations and cleanup
 
 - Only TCP **80** is publicly allowed inbound. No SSH or backend ports are exposed via the EC2 security group.

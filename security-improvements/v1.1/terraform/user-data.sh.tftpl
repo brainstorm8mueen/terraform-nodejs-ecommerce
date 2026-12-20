@@ -1,0 +1,53 @@
+#!/bin/bash
+set -Eeuo pipefail
+exec > >(tee -a /var/log/herox-v11-deployment.log) 2>&1
+trap 'echo "HeroX v1.1 bootstrap failed at line $LINENO" >&2' ERR
+export DEBIAN_FRONTEND=noninteractive AWS_DEFAULT_REGION=us-east-1
+apt-get update -y
+apt-get install -y docker.io awscli curl
+systemctl enable --now docker
+install -d -m 700 /etc/herox-v11
+docker network create herox-v11-private
+get_secret() {
+  local name="$1" path="$2" temp
+  temp=$(mktemp /etc/herox-v11/.secret.XXXXXX)
+  chmod 600 "$temp"
+  local ok=0
+  for attempt in 1 2 3 4 5 6; do
+    if aws ssm get-parameter --name "$name" --with-decryption --query 'Parameter.Value' --output text > "$temp" 2>/dev/null; then ok=1; break; fi
+    sleep 10
+  done
+  if [ "$ok" -ne 1 ]; then rm -f "$temp"; echo "Unable to retrieve required parameter $name" >&2; return 1; fi
+  mv "$temp" "$path"
+}
+for svc in user products cart orders; do
+  get_secret "/herox/v11/$svc/mongodb" "/etc/herox-v11/$svc.uri"
+done
+get_secret /herox/v11/jwt-secret /etc/herox-v11/jwt.secret
+get_secret /herox/v11/service-token /etc/herox-v11/service.token
+for svc in user products cart orders; do
+  printf 'MONGODB_URI=%s\n' "$(cat /etc/herox-v11/$svc.uri)" > "/etc/herox-v11/$svc.env"
+  case "$svc" in user|cart|orders) printf 'JWT_SECRET=%s\n' "$(cat /etc/herox-v11/jwt.secret)" >> "/etc/herox-v11/$svc.env";; esac
+  case "$svc" in products|orders) printf 'SERVICE_TOKEN=%s\n' "$(cat /etc/herox-v11/service.token)" >> "/etc/herox-v11/$svc.env";; esac
+  case "$svc" in
+    cart) printf 'PRODUCT_SERVICE_URL=http://product-service:3002\n' >> "/etc/herox-v11/$svc.env";;
+    orders) printf 'CART_SERVICE_URL=http://cart-service:3003\nPRODUCT_SERVICE_URL=http://product-service:3002\nUSER_SERVICE_URL=http://user-service:3001\n' >> "/etc/herox-v11/$svc.env";;
+  esac
+  chmod 600 "/etc/herox-v11/$svc.env"
+done
+rm -f /etc/herox-v11/*.uri /etc/herox-v11/*.secret /etc/herox-v11/*.token
+for svc in user products cart orders frontend; do
+  docker pull "brainstorm8mueen/herox-$svc:1.1"
+done
+  for svc in user products cart orders; do
+  case "$svc" in
+    user) name="user-service" ;;
+    products) name="product-service" ;;
+    cart) name="cart-service" ;;
+    orders) name="order-service" ;;
+  esac
+  docker run -d --name "$name" --network herox-v11-private --env-file "/etc/herox-v11/$svc.env" --restart unless-stopped "brainstorm8mueen/herox-$svc:1.1"
+done
+docker run -d --name herox-frontend --network herox-v11-private -p 80:3000 --restart unless-stopped brainstorm8mueen/herox-frontend:1.1
+echo 'HeroX v1.1 containers started; inspect health and endpoint responses separately.'
+docker ps --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'
