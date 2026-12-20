@@ -12,6 +12,41 @@ Five independently Dockerized e-commerce components, deployed to one Ubuntu EC2 
 
 ![Publicly accessible e-commerce homepage](screenshots/10-public-frontend.png)
 
+---
+
+## 🔐 Additional Project: HeroX v1.1 Security Hardening
+
+After completing the original HeroX DevOps assignment, I independently
+extended the project to investigate Docker vulnerabilities, application
+authentication, inventory safety and AWS infrastructure security.
+
+### Security improvements
+
+- Five security-hardened Docker images published.
+- Docker Scout findings reduced from **220 severity-rated findings to zero**
+  reported in selected local hardened candidates at scan time.
+- JWT authentication and ownership checks for protected APIs.
+- Service-token protection for inventory operations.
+- Dedicated MongoDB Atlas test databases.
+- Independent Terraform deployment and successful EC2 replacement.
+- Verified API security tests and infrastructure cleanup.
+
+> **Important:** HeroX v1.1 Option A intentionally restricts checkout,
+> payment, refund and administrative operations. It is a security
+> demonstration, not a production-ready replacement for v1.0.
+
+### Explore the additional work
+
+- [HeroX v1.1 security branch](https://github.com/brainstorm8mueen/terraform-nodejs-ecommerce/tree/security-improvements-v1.1)
+- [Detailed security review](https://github.com/brainstorm8mueen/terraform-nodejs-ecommerce/blob/security-improvements-v1.1/security-improvements/v1.1/SECURITY_REVIEW.md)
+- [Terraform deployment guide](https://github.com/brainstorm8mueen/terraform-nodejs-ecommerce/blob/security-improvements-v1.1/security-improvements/v1.1/terraform/README.md)
+- [Security screenshots](https://github.com/brainstorm8mueen/terraform-nodejs-ecommerce/tree/security-improvements-v1.1/screenshots/security-review)
+- [Pull Request #1](https://github.com/brainstorm8mueen/terraform-nodejs-ecommerce/pull/1)
+
+**Original HeroX v1.0 assignment documentation continues below.**
+
+---
+
 ## Contents
 
 - [Results at a glance](#results-at-a-glance)
