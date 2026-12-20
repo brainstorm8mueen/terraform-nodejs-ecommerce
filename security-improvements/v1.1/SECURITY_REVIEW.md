@@ -165,12 +165,58 @@ The summary chart below compares earlier **local** v1.0 images with selected **l
 
 ### Final evidence
 
-- [Docker Hub image tags](../../screenshots/security-review/docker-hub-images.png)
-- [Terraform replacement](../../screenshots/security-review/04-terraform-v11-replacement.png)
-- [Clean container startup](../../screenshots/security-review/05-ubuntu-v11-clean-start.png)
-- [Four isolated MongoDB connections](../../screenshots/security-review/06-mongodb-v11-isolation.png)
-- [Orders restrictions](../../screenshots/security-review/07a-v11-orders-security.png)
-- [Products restrictions](../../screenshots/security-review/07b-v11-products-security.png)
-- [Public API checks](../../screenshots/security-review/08-v11-public-api-validation.png)
+### Final evidence
 
-Historical patch scripts `apply-herox-v11-security.ps1` and `apply-herox-option-a.ps1` were archived **outside Git** after matching SHA256 checks; they are no longer active deployment instructions. The validation script and final source remain in the branch. AWS and Atlas cleanup is pending until evidence and Git review are complete.
+- [Docker Hub image tags](../../screenshots/security-review/docker-hub-images.png)
+- [Docker Scout before-and-after comparison](../../screenshots/security-review/docker-scout-before-after.png)
+- [Terraform EC2 replacement](../../screenshots/security-review/04-terraform-v11-replacement.png)
+- [Clean Ubuntu container startup](../../screenshots/security-review/05-ubuntu-v11-clean-start.png)../../screenshots/security-review/07b-v11-products-security.png
+- ../../screenshots/security-review/08-v11-public-api-validation.png
+- ../../screenshots/security-review/09-terraform-v11-destroy.png
+
+### Terraform Cleanup Evidence
+
+**Status: Completed and verified on 20 December 2026.**
+
+After successful security validation, the isolated HeroX v1.1
+Terraform environment was destroyed using a reviewed saved plan.
+
+| Verification | Result |
+|---|---|
+| Terraform resources destroyed | 13 |
+| Resources added | 0 |
+| Resources changed | 0 |
+| Terraform state | No managed resources remaining |
+| Replacement EC2 | `i-04a32681248a1bf80` |
+| EC2 final status | Terminated |
+| Six v1.1 SSM SecureString parameters | Deleted |
+| Temporary Atlas network entries | Removed, as confirmed |
+| Docker Hub images | Preserved |
+| GitHub security branch | Preserved |
+
+#### Destroy Screenshot
+
+![HeroX v1.1 Terraform destroy evidence](../../screenshots/security-review/09-terraform-v11-destroy.png)
+
+The cleanup demonstrates the complete Terraform lifecycle:
+provisioning, validation, troubleshooting, redeployment and destruction.
+
+The original v1.0 Terraform infrastructure was destroyed separately.
+Its cleanup evidence is documented in
+[HeroX v1.0 AWS Cleanup](../../deleted_by_terraform.md).
+
+**Remaining verification:** A final AWS residual-resource and billing
+review is still required before claiming that all possible charges
+have stopped.
+
+### Historical Development Scripts
+
+The following scripts were archived outside Git after SHA256 verification:
+
+- `apply-herox-v11-security.ps1`
+- `apply-herox-option-a.ps1`
+
+These are historical patch utilities, not required deployment commands.
+
+The final source code, Terraform configuration and
+`validate-herox-v11.ps1` remain in the security branch.

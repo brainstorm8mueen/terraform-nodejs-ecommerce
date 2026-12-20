@@ -41,7 +41,7 @@ Five independently Dockerized e-commerce components, deployed to one Ubuntu EC2 
 >
 > 📸 [[**View security testing screenshots**](screenshots/security-review/)](screenshots/security-review/)
 >
-> 🔀 [**View Pull Request #1**](https://github.com/brainstorm8mueen/terraform-nodejs-ecommerce/pull/1)
+> > 🔀 [**View Pull Request #1**](https://github.com/brainstorm8mueen/terraform-nodejs-ecommerce/pull/1)
 >
 > **Original v1.0 assignment:** Preserved separately below.
 
