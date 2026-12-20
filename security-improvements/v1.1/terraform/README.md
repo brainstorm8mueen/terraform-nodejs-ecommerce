@@ -50,3 +50,34 @@ terraform show -json tfplan
 Review actions before any `terraform apply`. The current state is **not empty** while the test EC2 exists. Do not reapply an old saved plan or run `terraform destroy` without an independently reviewed destroy plan. Back up state securely outside Git. After cleanup, remove only the v1.1 Atlas IP allowlist entry and six `/herox/v11/` SSM parameters when no longer needed; preserve v1.0 resources until their own separately approved cleanup.
 
 See [the security evidence](../../../screenshots/security-review/05-ubuntu-v11-clean-start.png) and [the full review](../SECURITY_REVIEW.md).
+
+## Final Infrastructure Cleanup
+
+**Status: Completed and verified on 20 December 2026.**
+
+The isolated HeroX v1.1 environment was destroyed after
+successful deployment and security testing.
+
+| Verification | Result |
+|---|---|
+| Terraform resources destroyed | 13 |
+| Resources added | 0 |
+| Resources changed | 0 |
+| Terraform state | No managed resources remaining |
+| Replacement EC2 | Terminated |
+| Six v1.1 SSM parameters | Deleted |
+| Temporary Atlas EC2 IP entries | Removed, as confirmed |
+
+### Cleanup Evidence
+
+[View v1.1 Terraform destroy screenshot](../../../screenshots/security-review/09-terraform-v11-destroy.png)
+
+The original v1.0 environment was destroyed separately.
+
+[View v1.0 cleanup documentation](../../../deleted_by_terraform.md)
+
+**Note:** Historical deployment commands remain for reproducibility.
+The AWS resources and SSM parameters must be recreated before
+another deployment.
+
+A final AWS billing review remains a separate verification.

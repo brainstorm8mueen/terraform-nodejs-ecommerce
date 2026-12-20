@@ -45,7 +45,7 @@ VPC networking and MongoDB Atlas.
 The screenshot shows the successful Terraform destruction,
 empty managed-resource listing and terminated EC2 instance.
 
-![HeroX v1.0 Terraform Destroy](screenshots/11-terraform-destroy.png)
+![HeroX v1.0 Terraform destroy evidence](screenshots/11-terraform-destroy.png)
 
 **Note:** These checks verify the scoped Terraform and SSM cleanup.
 A separate AWS inventory and billing review is required to
@@ -160,22 +160,16 @@ must not be treated as deleted without separate verification.
 - [x] Original Git source preserved
 - [ ] Final AWS residual-resource and billing review
 
-## 7. Related HeroX v1.1 Security Work
+## 7. Related Security Work
 
-After completing the original assignment, a separate
-security-hardening exercise was performed using Docker,
-Docker Scout, Terraform, AWS SSM and isolated MongoDB databases.
+After completing the original HeroX v1.0 assignment, a separate
+v1.1 security-hardening exercise was performed.
 
-The v1.1 implementation remains separate from the functional
-v1.0 assignment.
+The original functional implementation remains preserved.
 
-For technical findings, test results and remaining limitations:
-
-[[HeroX v1.md](security-improvements/v1.1/SECURITY_REVIEW.md)
-
-[security-improvements/v1.1/terraform/README.md](security-improvements/v1.1/terraform/README.md)
-
-[screenshots/security-review/09-terraform-v11-destroy.png](screenshots/security-review/09-terraform-v11-destroy.png)
+- 📘 [HeroX v1.1 Security Review](security-improvements/v1.1/SECURITY_REVIEW.md)
+- 🏗️ [Isolated Terraform Deployment](security-improvements/v1.1/terraform/README.md)
+- 📸 [v1.1 Cleanup Evidence](screenshots/security-review/09-terraform-v11-destroy.png)
 
 ---
 

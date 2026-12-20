@@ -1,49 +1,52 @@
 # 🛒 HeroX E-Commerce | Terraform + Docker + AWS
 
-[![Terraform](https://img.shields.io/badge/IaC-Terraform-7B42BC)](https://developer.hashicorp.com/terraform) [![Docker](https://img.shields.io/badge/Containers-Docker-2496ED)](https://www.docker.com/) [![AWS](https://img.shields.io/badge/Cloud-AWS-FF9900)](https://aws.amazon.com/) [![Node.js](https://img.shields.io/badge/API-Node.js-339933)](https://nodejs.org/) [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[Terraform](https://developer.hashicorp.com/terraform) |
+[Docker](https://www.docker.com/) |
+[AWS](https://aws.amazon.com/) |
+[Node.js](https://nodejs.org/) |
+[MIT License](LICENSE)
 
 **HeroX DevOps Skill Test · 50 marks · 1-hour target**
 
-Five independently Dockerized e-commerce components, deployed to one Ubuntu EC2 instance using Terraform. The frontend is public on port **80**; four backend APIs remain on a private Docker bridge network. MongoDB Atlas provides persistence and AWS Systems Manager Parameter Store protects connection strings.
+Five independently Dockerized e-commerce components deployed
+to Ubuntu EC2 using Terraform. The frontend was exposed on port 80,
+while backend services remained on a private Docker network.
 
-> **Live demo (while the instance is running):** [http://35.168.58.247](http://35.168.58.247)
-> **Submission:** [brainstorm8mueen/terraform-nodejs-ecommerce](https://github.com/brainstorm8mueen/terraform-nodejs-ecommerce)
-> **Upstream source:** [AtharvaAI/E-CommerceStore](https://github.com/AtharvaAI/E-CommerceStore.git)
-
-![Publicly accessible e-commerce homepage](screenshots/10-public-frontend.png)
+> **Deployment status:** Both AWS test environments have been destroyed.
+>
+> **Submission:** [HeroX E-Commerce](https://github.com/brainstorm8mueen/terraform-nodejs-ecommerce)
+>
+> **Upstream source:** [AtharvaAI E-CommerceStore](https://github.com/AtharvaAI/E-CommerceStore.git)
 
 ---
 
-> ### 🔐 Featured Project: HeroX v1.1 Security Hardening & AWS Validation
->
-> **Beyond the original DevOps assignment**, I completed an independent
-> security-improvement exercise focused on container hardening,
-> application security and reproducible AWS infrastructure.
->
-> **Security improvements**
-> - Reduced reported severity-rated Docker Scout findings from **220 to 0**
->   across selected local image comparisons at scan time.
-> - Introduced JWT authentication, ownership checks and service-token protection.
-> - Hardened container images using non-root runtime configurations.
-> - Isolated MongoDB Atlas test databases and AWS SSM credentials.
-> - Validated deployment through Terraform and a clean Ubuntu EC2 replacement.
->
-> **Verified evidence:** Five running containers, four MongoDB connections,
-> API authentication checks and restricted-operation tests.
->
-> ⚠️ **Release limitation:** v1.1 Option A intentionally disables checkout,
-> payments, refunds and administrative mutations. It is not a
-> production-ready replacement for v1.0.
->
-> 📘 [[**Read the full Security Review**](security-improvements/v1.1/SECURITY_REVIEW.md)](security-improvements/v1.1/SECURITY_REVIEW.md)
->
-> 🏗️ [[**Explore the isolated Terraform deployment**](security-improvements/v1.1/terraform/README.md)](security-improvements/v1.1/terraform/README.md)
->
-> 📸 [[**View security testing screenshots**](screenshots/security-review/)](screenshots/security-review/)
->
-> 🔀 [**View Pull Request #1**](https://github.com/brainstorm8mueen/terraform-nodejs-ecommerce/pull/1)
->
-> **Original v1.0 assignment:** Preserved separately below.
+## 🔐 Featured: HeroX v1.1 Security Hardening & AWS Validation
+
+Beyond the original DevOps assignment, I completed a separate
+security-improvement exercise covering Docker image hardening,
+JWT authentication, ownership checks, service-token protection,
+MongoDB isolation and reproducible Terraform deployment.
+
+**Security findings:** 220 severity-rated findings across the
+original local images versus zero reported in selected hardened
+local candidates at scan time.
+
+**AWS validation:** Five services deployed to an isolated Ubuntu
+EC2 environment, followed by a successful Terraform EC2 replacement
+after correcting Docker service discovery.
+
+**Release limitation:** v1.1 Option A intentionally restricts
+checkout, payment, refund and administrative mutations.
+It is not a production-ready replacement for v1.0.
+
+### Explore the Security Work
+
+- 📘 [Full v1.1 Security Review](security-improvements/v1.1/SECURITY_REVIEW.md)
+- 🏗️ [Isolated Terraform Deployment](security-improvements/v1.1/terraform/README.md)
+- 📸 [Security Testing Evidence](screenshots/security-review/)
+- 🔀 [Pull Request #1](https://github.com/brainstorm8mueen/terraform-nodejs-ecommerce/pull/1)
+
+**Original v1.0 assignment:** Preserved in the sections below.
 
 ---
 
@@ -397,15 +400,30 @@ See [the detailed v1.1 security review](security-improvements/v1.1/SECURITY_REVI
 - Nginx currently uses static upstream resolution; after backend recreation, an Nginx reload may be necessary. This is a documented limitation rather than a claimed permanent fix.
 - The application is a demonstration; do not enter real customer or payment information.
 
-**After the evaluator no longer needs the live endpoint:**
+### Verified AWS Cleanup
 
-```powershell
-cd D:\Per\Learn\HV\HeroX-Submission	erraform-nodejs-ecommerce	erraform
-terraform plan -destroy
-terraform destroy
-```
+Both HeroX test environments were destroyed after successful validation.
 
-Confirm the EC2 instance and associated Terraform resources are removed. The four SSM SecureString parameters were created **outside Terraform** and must be deleted separately when no longer needed; review and remove the Atlas EC2 IP allowlist entry as well. Keep the repository, screenshots and documentation for assessment. **Do not destroy the instance before live evaluation if the assessor needs the public URL.**
+| Verification | v1.0 | v1.1 |
+|---|---|---|
+| Terraform resources destroyed | 13 | 13 |
+| EC2 instances | Terminated | Terminated |
+| SSM SecureString parameters deleted | 4 | 6 |
+| Terraform state | No managed resources | No managed resources |
+| Docker Hub images | Preserved | Preserved |
+| GitHub source | Preserved | Preserved |
+
+MongoDB Atlas temporary EC2 IP entries were removed, as confirmed.
+
+### Cleanup Evidence
+
+- [v1.0 Terraform Destroy](screenshots/11-terraform-destroy.png)
+- [v1.1 Terraform Destroy](screenshots/security-review/09-terraform-v11-destroy.png)
+- [Detailed v1.0 Cleanup Record](deleted_by_terraform.md)
+
+Historical EC2 IP addresses are deployment evidence, not active endpoints.
+
+**Remaining verification:** Final AWS billing review.
 
 ---
 

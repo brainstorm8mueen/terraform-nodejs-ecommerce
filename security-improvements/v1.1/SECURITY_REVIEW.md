@@ -152,7 +152,7 @@ Five Docker Hub `brainstorm8mueen/herox-<service>:1.1` images were published wit
 
 The summary chart below compares earlier **local** v1.0 images with selected **local** hardened candidates: 220 severity-rated findings versus zero reported at scan time. The original frontend also reported 15 unknown-severity findings. Counts are per image and should not be presented as 220 distinct unique CVEs.
 
-![Local Scout comparison](../../screenshots/security-review/docker-scout-before-after.png)
+![Docker Scout before and after](../../screenshots/security-review/docker-scout-before-after.png)
 
 ### Independent Ubuntu deployment and tests
 
@@ -163,16 +163,19 @@ The summary chart below compares earlier **local** v1.0 images with selected **l
 - Public verification: `/`, `/api/products`, `/api/categories` -> 200; `/api/auth/me` -> 401. Orders checkout, cancellation, payment, admin status and refund -> 403 using a short-lived synthetic JWT. Products listing -> 200, create/update/delete -> 403, stock without token -> 401. These selected checks do not validate real-user checkout or payment processing.
 - Security limitation: public HTTP is suitable only for this temporary lab; do not transmit real user credentials over it. Atlas IP allowlisting must be updated when the EC2 public IP changes.
 
-### Final evidence
+### Final Evidence
 
-### Final evidence
-
-- [Docker Hub image tags](../../screenshots/security-review/docker-hub-images.png)
-- [Docker Scout before-and-after comparison](../../screenshots/security-review/docker-scout-before-after.png)
-- [Terraform EC2 replacement](../../screenshots/security-review/04-terraform-v11-replacement.png)
-- [Clean Ubuntu container startup](../../screenshots/security-review/05-ubuntu-v11-clean-start.png)../../screenshots/security-review/07b-v11-products-security.png
-- ../../screenshots/security-review/08-v11-public-api-validation.png
-- ../../screenshots/security-review/09-terraform-v11-destroy.png
+| Evidence | Screenshot |
+|---|---|
+| Docker Hub images | [View](../../screenshots/security-review/docker-hub-images.png) |
+| Docker Scout comparison | [View](../../screenshots/security-review/docker-scout-before-after.png) |
+| Terraform EC2 replacement | [View](../../screenshots/security-review/04-terraform-v11-replacement.png) |
+| Ubuntu clean startup | [View](../../screenshots/security-review/05-ubuntu-v11-clean-start.png) |
+| MongoDB isolation | [View](../../screenshots/security-review/06-mongodb-v11-isolation.png) |
+| Orders restrictions | [View](../../screenshots/security-review/07a-v11-orders-security.png) |
+| Products restrictions | [View](../../screenshots/security-review/07b-v11-products-security.png) |
+| Public API validation | [View](../../screenshots/security-review/08-v11-public-api-validation.png) |
+| Terraform cleanup | [View](../../screenshots/security-review/09-terraform-v11-destroy.png) |
 
 ### Terraform Cleanup Evidence
 
@@ -196,7 +199,7 @@ Terraform environment was destroyed using a reviewed saved plan.
 
 #### Destroy Screenshot
 
-![HeroX v1.1 Terraform destroy evidence](../../screenshots/security-review/09-terraform-v11-destroy.png)
+![HeroX v1.1 Terraform cleanup](../../screenshots/security-review/09-terraform-v11-destroy.png)
 
 The cleanup demonstrates the complete Terraform lifecycle:
 provisioning, validation, troubleshooting, redeployment and destruction.
